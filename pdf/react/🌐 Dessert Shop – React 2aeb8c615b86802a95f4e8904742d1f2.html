@@ -1,0 +1,706 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🌐 Dessert Shop – React</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2aeb8c61-5b86-802a-95f4-e8904742d1f2" class="page sans"><header><h1 class="page-title">🌐 Dessert Shop – React</h1><p class="page-description"></p></header><div class="page-body"><blockquote id="2aeb8c61-5b86-8041-ba9b-e2c73ad334e5" class="">본 프로젝트는 <strong>React 기반의 소규모 디저트 쇼핑몰 웹사이트를 제작</strong>하는 것을 목표로 한다. 정적인 HTML과 달리 React는 컴포넌트 단위로 UI를 재사용할 수 있고, 데이터 기반 렌더링이 용이하여 유지보수성이 높다</blockquote><hr id="2b1b8c61-5b86-8030-94e8-e212f089d154"/><h1 id="2aeb8c61-5b86-8016-92e4-c0a913200a22" class="">1️⃣ 프로젝트 개요</h1><ul id="2aeb8c61-5b86-8066-ae5e-f01f4915382c" class="bulleted-list"><li style="list-style-type:disc"><strong>프로젝트명:</strong> Dessert Shop (React Project)</li></ul><ul id="2aeb8c61-5b86-8079-938c-cfbe59bd0ba5" class="bulleted-list"><li style="list-style-type:disc"><strong>개발 기간:</strong> 2025.09</li></ul><ul id="2aeb8c61-5b86-80e8-93f0-e51549632e04" class="bulleted-list"><li style="list-style-type:disc"><strong>참여 인원:</strong> 개인 프로젝트</li></ul><ul id="2aeb8c61-5b86-808a-aa28-d9d211b8e054" class="bulleted-list"><li style="list-style-type:disc"><strong>목적:</strong> React 학습 및 컴포넌트 구조 설계 연습</li></ul><ul id="2aeb8c61-5b86-806b-b58f-c83009c8a504" class="bulleted-list"><li style="list-style-type:disc"><strong>배포 링크:</strong> <a href="https://kimseonyoung1002.github.io/dessert-shop">https://kimseonyoung1002.github.io/dessert-shop</a></li></ul><ul id="2aeb8c61-5b86-80d6-89b0-c96e8ad2191e" class="bulleted-list"><li style="list-style-type:disc"><strong>GitHub:</strong> <a href="https://github.com/Kimseonyoung1002/dessert-shop">https://github.com/Kimseonyoung1002/dessert-shop</a></li></ul><hr id="2b1b8c61-5b86-80e7-8d80-d8b2f578b004"/><h1 id="2b1b8c61-5b86-8055-9405-cda383f0ad4d" class="">2️⃣ 기획 의도</h1><h3 id="2b1b8c61-5b86-80d9-8988-e1e4ea1de380" class="">🔹 1) 아이템 선정 이유</h3><ul id="2b1b8c61-5b86-80f8-aea3-f1d5b56cd598" class="bulleted-list"><li style="list-style-type:disc">실제 포트폴리오에 활용하기 좋은 <strong>단순하지만 구조가 분명한 쇼핑몰 형태</strong></li></ul><ul id="2b1b8c61-5b86-809c-9924-dd69d8e40a9f" class="bulleted-list"><li style="list-style-type:disc">React의 장점을 잘 보여줄 수 있는 <strong>상품 리스트 / 상세 / 장바구니 흐름</strong> 포함</li></ul><ul id="2b1b8c61-5b86-8012-9817-ef8e16f2b9e8" class="bulleted-list"><li style="list-style-type:disc">디저트 쇼핑몰은 시각적 요소가 강해 UI·UX 설계 연습에도 적합함</li></ul><h3 id="2b1b8c61-5b86-80d0-8fce-de1d24caae83" class="">🔹 2) 벤치마킹 대상</h3><ul id="2b1b8c61-5b86-80aa-9fd5-f3109a5b0080" class="bulleted-list"><li style="list-style-type:disc"><strong>happybomnal.com</strong> 등 소규모 트렌디 디저트 숍</li></ul><ul id="2b1b8c61-5b86-80a9-8933-f39d292550bc" class="bulleted-list"><li style="list-style-type:disc">특징:<ul id="2b1b8c61-5b86-805c-8e16-ca1504f41f06" class="bulleted-list"><li style="list-style-type:circle">상품 수가 많지 않음</li></ul><ul id="2b1b8c61-5b86-80ef-95e2-c08c6c556a0b" class="bulleted-list"><li style="list-style-type:circle">단순하고 직관적인 UI</li></ul><ul id="2b1b8c61-5b86-8062-81e9-dd67df8f316a" class="bulleted-list"><li style="list-style-type:circle">감성적인 비주얼 중심</li></ul></li></ul><p id="2b1b8c61-5b86-80bc-9861-e14c505ade1e" class="">→ 이러한 구조를 React 기반으로 재해석해 구현</p><h3 id="2b1b8c61-5b86-80a6-b467-d56fdb6119c2" class="">🔹 3) 정보 구조 설계</h3><ul id="2b1b8c61-5b86-8083-89fc-cff9269777a7" class="bulleted-list"><li style="list-style-type:disc"><strong>메인 → 전체 상품 목록 → 상품 상세 → 장바구니 / 회사소개 / 커뮤니티</strong></li></ul><ul id="2b1b8c61-5b86-8068-9b03-d7e729fa0104" class="bulleted-list"><li style="list-style-type:disc">React Router를 기반으로 SPA 형태 구성</li></ul><ul id="2b1b8c61-5b86-80f6-b39c-c04dda2638c0" class="bulleted-list"><li style="list-style-type:disc">더미 데이터를 props로 전달하여 UI를 렌더링하는 구조</li></ul><h3 id="2b1b8c61-5b86-8039-95d0-ed611edea4a4" class="">🔹 4) UI 기획</h3><ul id="2b1b8c61-5b86-8053-a712-dac776246e7d" class="bulleted-list"><li style="list-style-type:disc">hover 시 인터랙션 강조(버튼 노출)</li></ul><ul id="2b1b8c61-5b86-8074-b7c9-de91e8213d54" class="bulleted-list"><li style="list-style-type:disc">카드 UI 통일</li></ul><ul id="2b1b8c61-5b86-80e9-b370-de8afe33d98d" class="bulleted-list"><li style="list-style-type:disc">페이지 간 레이아웃 통일(VisualBanner, Header, Footer 재사용)</li></ul><h3 id="2b1b8c61-5b86-80cc-a25d-c23e11cdd402" class="">🔹 5) 타겟 설정</h3><ul id="2b1b8c61-5b86-8093-9fa6-c1af82789a19" class="bulleted-list"><li style="list-style-type:disc">직관적이고 빠른 쇼핑 경험을 원하는 사용자</li></ul><ul id="2b1b8c61-5b86-8089-9d24-fde81e53d806" class="bulleted-list"><li style="list-style-type:disc">PC/모바일 모두 대응 가능한 간단한 구조를 선호하는 사용자</li></ul><hr id="2b1b8c61-5b86-807f-bcd1-e922425006d7"/><h1 id="2b1b8c61-5b86-8098-9a2d-fb565288748f" class="">3️⃣ 기술 스택</h1><table id="2b1b8c61-5b86-80bd-a992-e4a32ac62d88" class="simple-table"><thead class="simple-table-header"><tr id="2b1b8c61-5b86-8088-a6b0-e01b4c3f3c83"><th id="mM~z" class="simple-table-header-color simple-table-header">구분</th><th id="hDKJ" class="simple-table-header-color simple-table-header" style="width:387px">사용 기술</th></tr></thead><tbody><tr id="2b1b8c61-5b86-80d4-961e-e78909ce8d32"><td id="mM~z" class=""><strong>Frontend</strong></td><td id="hDKJ" class="" style="width:387px">React, React Router, Redux Toolkit</td></tr><tr id="2b1b8c61-5b86-8003-a445-ee46f594626a"><td id="mM~z" class=""><strong>Styling</strong></td><td id="hDKJ" class="" style="width:387px">styled-components, Bootstrap, module.css</td></tr><tr id="2b1b8c61-5b86-8033-8884-ff28433ec47a"><td id="mM~z" class=""><strong>Data</strong></td><td id="hDKJ" class="" style="width:387px">더미 JSON 데이터</td></tr><tr id="2b1b8c61-5b86-805e-b213-c4b3beec6a14"><td id="mM~z" class=""><strong>배포</strong></td><td id="hDKJ" class="" style="width:387px">GitHub Pages</td></tr></tbody></table><hr id="2b1b8c61-5b86-80dd-b616-e4f220d6d830"/><h1 id="2b1b8c61-5b86-80cb-a9bd-c41b5ab0736d" class="">4️⃣ 주요 기능 요약</h1><table id="2b1b8c61-5b86-809b-8840-d1c70ba2b201" class="simple-table"><thead class="simple-table-header"><tr id="2b1b8c61-5b86-809e-b81b-f56b0c60b76d"><th id="C^ja" class="simple-table-header-color simple-table-header">기능</th><th id="yACE" class="simple-table-header-color simple-table-header" style="width:439px">설명</th></tr></thead><tbody><tr id="2b1b8c61-5b86-8000-86d2-c9a5880bc6c0"><td id="C^ja" class="">🧁 <strong>상품 목록</strong></td><td id="yACE" class="" style="width:439px">16개 더미 데이터를 map()으로 렌더링</td></tr><tr id="2b1b8c61-5b86-8052-a068-d15738b742a0"><td id="C^ja" class="">🔍 <strong>상품 상세 보기</strong></td><td id="yACE" class="" style="width:439px">라우터 파라미터로 제품 정보 전달 및 출력</td></tr><tr id="2b1b8c61-5b86-80f5-a50e-cf7a5c3c64f1"><td id="C^ja" class="">💖 <strong>위시리스트</strong></td><td id="yACE" class="" style="width:439px">이미지 hover → wish 버튼 → 팝업 메시지</td></tr><tr id="2b1b8c61-5b86-800c-83d5-f3c3c7ad5439"><td id="C^ja" class="">🛒 <strong>장바구니 추가</strong></td><td id="yACE" class="" style="width:439px">add 클릭 시 Redux로 전역 상태 업데이트</td></tr><tr id="2b1b8c61-5b86-802b-8a2d-d85af462854f"><td id="C^ja" class="">🔗 <strong>페이지 전환</strong></td><td id="yACE" class="" style="width:439px">React Router 기반 SPA 구성</td></tr><tr id="2b1b8c61-5b86-80b3-80d8-fefe6d57c385"><td id="C^ja" class="">🖼 <strong>비주얼 배너</strong></td><td id="yACE" class="" style="width:439px">공통 요소로 페이지 상단 레이아웃 구성</td></tr></tbody></table><hr id="2b1b8c61-5b86-80cf-b59e-d74591b9c00d"/><h1 id="2b1b8c61-5b86-8063-9e1f-d32d7708904d" class="">5️⃣ 라우팅 구조</h1><ul id="2b1b8c61-5b86-8098-b5f3-e81cbae8fe23" class="bulleted-list"><li style="list-style-type:disc"><strong>react-router-dom</strong> 사용</li></ul><ul id="2b1b8c61-5b86-806d-8b9e-f02e8cd79077" class="bulleted-list"><li style="list-style-type:disc">SPA 기반으로 페이지 이동(새로고침 없음)</li></ul><p id="2b1b8c61-5b86-804c-aa7a-c25dbdb47798" class=""><strong>데이터 흐름</strong></p><ol type="1" id="2b1b8c61-5b86-8013-a650-d3511e6d2ba4" class="numbered-list" start="1"><li>src/data/desserts.js → 더미 데이터 역할</li></ol><ol type="1" id="2b1b8c61-5b86-8094-a021-e06f1dc13430" class="numbered-list" start="2"><li>MainPage, ShopPage에서 데이터를 불러와 map()으로 UI 렌더</li></ol><ol type="1" id="2b1b8c61-5b86-8065-ae3d-eca9f474876e" class="numbered-list" start="3"><li>ProductCard 컴포넌트에 props 전달</li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
