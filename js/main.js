@@ -33,7 +33,7 @@ setTimeout(() => {
 
 
 
-// GSAP 애니메이션: 위아래 까딱
+// GSAP 애니메이션
 gsap.to(".hand, .hand-left", {
   y: -10,
   duration: 0.6,
@@ -91,7 +91,7 @@ document.querySelectorAll('.hand-left').forEach(handLeft => {
 });
 
 //IntersectionObserver: 프로필 등장
-//jquery대신 fullpage.js + GSAP 했으나 실패
+//jquery대신 fullpage.js + GSAP 시도
 //JS (IntersectionObserver + GSAP)
 const sections = document.querySelectorAll('section');
 
